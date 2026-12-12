@@ -168,7 +168,7 @@
             padding: 80px 0;
         }
 
-        .section-title {F
+        .section-title {
             text-align: center;
             margin-bottom: 60px;
             color: var(--primary-color);
@@ -291,6 +291,18 @@
             background-color: var(--secondary-color);
             border-radius: 5px;
             transition: width 1.5s ease-in-out;
+        }
+
+        .skill-tags { display: flex; flex-wrap: wrap; gap: 10px; }
+        .skill-tag {
+            background-color: white;
+            color: var(--primary-color);
+            border: 1px solid #d5dde5;
+            border-left: 3px solid var(--secondary-color);
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            box-shadow: var(--shadow);
         }
 
         /* Experience & Education */
@@ -470,6 +482,9 @@
             font-weight: 600;
             margin-bottom: 15px;
         }
+
+        .training-card .cert-link { color: var(--primary-color); font-weight: 600; text-decoration: none; font-size: 0.9rem; }
+        .training-card .cert-link:hover { text-decoration: underline; }
 
         /* Contact Section */
         .contact-container {
@@ -662,9 +677,9 @@
         <div class="container">
             <div class="hero-content">
                 <h1>Eko Puji Santoso</h1>
-                <h2>IT Manager | System Engineer | Full-Stack Developer</h2>
-                <p>Professional IT dengan pengalaman lebih dari 13 tahun sebagai IT Manager, System Engineer, dan Full-Stack Developer. Menguasai C#, ASP.NET, PHP, Relational Database Management System - RDBMS(MSSQL, Oracle, MySQL, PostgreSQL), serta integrasi sistem untuk industri manufaktur dan logistik.
-                Berpengalaman dalam pengembangan RESTful API dan SOAP Web Services, integrasi sistem, optimasi kinerja (performance tuning), pengujian otomatis (automation testing), serta penerapan praktik DevOps</p>
+                <h2>IT Infrastructure &amp; Security | System Engineer | Full-Stack Developer</h2>
+                <p>Professional IT dengan pengalaman lebih dari 13 tahun sebagai IT Manager, System Engineer, dan Full-Stack Developer, serta di bidang infrastruktur dan keamanan TI. Saat ini mengelola infrastruktur dan keamanan TI: jaringan LAN/WAN, server dan Active Directory, firewall (Palo Alto dan FortiGate), CCTV, serta Intrusion Detection System (IDS).
+                Menguasai C#, ASP.NET, PHP, Relational Database Management System - RDBMS (MSSQL, Oracle, MySQL, PostgreSQL), RESTful API dan SOAP Web Services, integrasi sistem untuk industri manufaktur dan logistik, optimasi kinerja (performance tuning), pengujian otomatis (automation testing), serta penerapan praktik DevOps.</p>
                 
                 <div class="contact-info-hero">
                     <div>
@@ -704,8 +719,8 @@
                 </div>
                 <div class="about-text">
                     <h3>Profil Profesional</h3>
-                    <p>Saya adalah IT Professional dengan lebih dari 13 tahun pengalaman di berbagai posisi mulai dari Programmer, System Engineer, hingga IT Manager. Memiliki keahlian teknis yang mendalam dalam pengembangan aplikasi, administrasi database, dan integrasi sistem untuk mendukung operasional bisnis perusahaan.</p>
-                    <p>Selama karir saya di PT. TEC Indonesia (Toshiba TEC Group), saya telah memimpin berbagai proyek transformasi digital, migrasi sistem, dan pengembangan aplikasi yang meningkatkan efisiensi operasional perusahaan secara signifikan.</p>
+                    <p>Saya adalah IT Professional dengan lebih dari 13 tahun pengalaman di berbagai posisi mulai dari Programmer, System Engineer, hingga IT Manager, serta menangani infrastruktur dan keamanan TI. Memiliki keahlian teknis yang mendalam dalam pengembangan aplikasi, administrasi database, infrastruktur jaringan dan server, keamanan siber, serta integrasi sistem untuk mendukung operasional bisnis perusahaan.</p>
+                    <p>Selama karir saya di PT. TEC Indonesia (Toshiba TEC Group), saya telah memimpin berbagai proyek transformasi digital, migrasi sistem, dan pengembangan aplikasi yang meningkatkan efisiensi operasional perusahaan secara signifikan. Saat ini di PT Hwaseung Indonesia 2, saya menangani operasional infrastruktur dan keamanan TI, mencakup jaringan, server, firewall, serta sistem keamanan fasilitas seperti CCTV dan IDS.</p>
                     
                     <div class="personal-info">
                         <div class="info-item">
@@ -740,7 +755,7 @@
                             <i class="fas fa-briefcase"></i>
                             <div>
                                 <strong>Posisi:</strong>
-                                <span>IT Manager, System Engineer & Full-Stack Developer</span>
+                                <span>IT Infrastructure &amp; Security, System Engineer &amp; Full-Stack Developer</span>
                             </div>
                         </div>
                         <div class="info-item">
@@ -762,179 +777,76 @@
             <h2 class="section-title">Keahlian Teknis</h2>
             <div class="skills-container">
                 <div class="skill-category">
-                    <h3>Programming & Development</h3>
-                    <div class="skill-item">
-                        <div class="skill-name">
-                            <span>C# & ASP.NET</span>
-                            <span>85%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" data-width="85"></div>
-                        </div>
-                    </div>
-                    <div class="skill-item">
-                        <div class="skill-name">
-                            <span>PHP (CodeIgniter)</span>
-                            <span>80%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" data-width="80"></div>
-                        </div>
-                    </div>
-                    <div class="skill-item">
-                        <div class="skill-name">
-                            <span>HTML/CSS/JavaScript</span>
-                            <span>80%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" data-width="80"></div>
-                        </div>
-                    </div>
-                    <div class="skill-item">
-                        <div class="skill-name">
-                            <span>API and Web Services (Restfull API & SOAP)</span>
-                            <span>75%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" data-width="75"></div>
-                        </div>
-                    </div>
-                    <div class="skill-item">
-                        <div class="skill-name">
-                            <span>Python</span>
-                            <span>70%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" data-width="70"></div>
-                        </div>
-                    </div>
-                       <div class="skill-item">
-                        <div class="skill-name">
-                            <span>Node.js</span>
-                            <span>70%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" data-width="70"></div>
-                        </div>
+                    <h3>Programming &amp; Development</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">C# &amp; ASP.NET</span>
+                        <span class="skill-tag">PHP (CodeIgniter)</span>
+                        <span class="skill-tag">PHP (Native)</span>
+                        <span class="skill-tag">HTML/CSS/JavaScript</span>
+                        <span class="skill-tag">API and Web Services (RESTful API &amp; SOAP)</span>
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">Node.js</span>
+                        <span class="skill-tag">Manual Testing</span>
+                        <span class="skill-tag">Automation Testing (Selenium)</span>
+                        <span class="skill-tag">Unit Testing (xUnit)</span>
+                        <span class="skill-tag">Visual Studio</span>
+                        <span class="skill-tag">Android Studio</span>
                     </div>
                 </div>
-                
+
                 <div class="skill-category">
-                    <h3>Database & Administration</h3>
-
-                    <div class="skill-item">
-                        <div class="skill-name">
-                            <span>SQL Server & T-SQL</span>
-                            <span>85%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" data-width="85"></div>
-                        </div>
-                    </div>
-                    <div class="skill-item">
-                        <div class="skill-name">
-                            <span>Oracle Database</span>
-                            <span>80%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" data-width="80"></div>
-                        </div>
-                    </div>
-             
-                    <div class="skill-item">
-                        <div class="skill-name">
-                            <span>MySQL</span>
-                            <span>80%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" data-width="80"></div>
-                        </div>
-                    </div>
-
-                        <div class="skill-item">
-                        <div class="skill-name">
-                            <span>PostgreSQL</span>
-                            <span>75%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" data-width="75"></div>
-                        </div>
-                    </div>
-                    <div class="skill-item">
-                        <div class="skill-name">
-                            <span>SQL Performance Tuning</span>
-                            <span>70%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" data-width="70"></div>
-                        </div>
-                    </div>
-                         <div class="skill-item">
-                        <div class="skill-name">
-                            <span>NoSQL - MongoDB</span>
-                            <span>70%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" data-width="70"></div>
-                        </div>
+                    <h3>Database &amp; Administration</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">SQL Server &amp; T-SQL</span>
+                        <span class="skill-tag">Oracle Database</span>
+                        <span class="skill-tag">MySQL</span>
+                        <span class="skill-tag">PostgreSQL</span>
+                        <span class="skill-tag">NoSQL - MongoDB</span>
+                        <span class="skill-tag">SQL Performance Tuning</span>
+                        <span class="skill-tag">SQL Server Backup &amp; Restore</span>
+                        <span class="skill-tag">SQL Server Security</span>
+                        <span class="skill-tag">Maintenance Planning</span>
+                        <span class="skill-tag">Troubleshooting Database</span>
                     </div>
                 </div>
-                
+
                 <div class="skill-category">
-                    <h3>Infrastructure & Cloud</h3>
-                    <div class="skill-item">
-                        <div class="skill-name">
-                            <span>VMware Virtualization</span>
-                            <span>85%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" data-width="85"></div>
-                        </div>
+                    <h3>Infrastructure &amp; Cloud</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">VMware Virtualization</span>
+                        <span class="skill-tag">Docker</span>
+                        <span class="skill-tag">AWS Cloud Services</span>
+                        <span class="skill-tag">System Integration</span>
+                        <span class="skill-tag">Ubuntu Linux Administration</span>
+                        <span class="skill-tag">Windows Server</span>
+                        <span class="skill-tag">Active Directory</span>
+                        <span class="skill-tag">DNS</span>
+                        <span class="skill-tag">DHCP</span>
+                        <span class="skill-tag">Group Policy (GPO)</span>
+                        <span class="skill-tag">Web Server</span>
+                        <span class="skill-tag">File Server</span>
+                        <span class="skill-tag">Backup &amp; Disaster Recovery (Commvault, Veeam)</span>
+                        <span class="skill-tag">Enterprise Storage (SAN/NAS)</span>
+                        <span class="skill-tag">SAP (User &amp; Access Support)</span>
                     </div>
-                    <div class="skill-item">
-                        <div class="skill-name">
-                            <span>Windows Server</span>
-                            <span>80%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" data-width="80"></div>
-                        </div>
-                    </div>
-                    <div class="skill-item">
-                        <div class="skill-name">
-                            <span>AWS Cloud Services</span>
-                            <span>80%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" data-width="80"></div>
-                        </div>
-                    </div>
-                    <div class="skill-item">
-                        <div class="skill-name">
-                            <span>System Integration</span>
-                            <span>80%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" data-width="80"></div>
-                        </div>
-                    </div>
-                    <div class="skill-item">
-                        <div class="skill-name">
-                            <span>Docker</span>
-                            <span>70%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" data-width="70"></div>
-                        </div>
-                    </div>
-                    <div class="skill-item">
-                        <div class="skill-name">
-                            <span>Ubuntu Linux Administration</span>
-                            <span>70%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" data-width="70"></div>
-                        </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Cybersecurity &amp; IT Security</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">System &amp; Network Security Monitoring</span>
+                        <span class="skill-tag">User Access Management &amp; Identity Control</span>
+                        <span class="skill-tag">IT Audit Support &amp; Compliance</span>
+                        <span class="skill-tag">Incident Reporting &amp; Basic Incident Handling</span>
+                        <span class="skill-tag">Risk Awareness &amp; Threat Analysis (Basic)</span>
+                        <span class="skill-tag">Palo Alto Firewall</span>
+                        <span class="skill-tag">FortiGate Firewall</span>
+                        <span class="skill-tag">VPN</span>
+                        <span class="skill-tag">Wireshark</span>
+                        <span class="skill-tag">Nmap</span>
+                        <span class="skill-tag">IP CCTV</span>
+                        <span class="skill-tag">Fingerprint Attendance</span>
+                        <span class="skill-tag">Intrusion Detection System (IDS)</span>
                     </div>
                 </div>
             </div>
@@ -946,6 +858,25 @@
         <div class="container">
             <h2 class="section-title">Pengalaman Kerja</h2>
             <div class="timeline">
+                <!-- IT Local Leader - Hwaseung -->
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <span class="timeline-date">Agu 2025 - Sekarang</span>
+                        <h3>IT Local Leader - Infrastructure &amp; Security</h3>
+                        <div class="company-name">PT Hwaseung Indonesia 2</div>
+                        <ul>
+                            <li>Memimpin operasional infrastruktur dan keamanan TI lokal untuk menjaga ketersediaan, stabilitas, dan kepatuhan sistem.</li>
+                            <li>Merencanakan, menginstal, mengonfigurasi, dan memelihara jaringan LAN/WAN termasuk switch, wireless access, dan kabel.</li>
+                            <li>Menginstal, memelihara, dan mendukung PC serta perangkat pengguna, termasuk troubleshooting dan dukungan harian.</li>
+                            <li>Mengelola server, Active Directory, dan layanan file sharing, termasuk backup, patching, dan monitoring.</li>
+                            <li>Mengelola akun pengguna, hak akses, keamanan file share, serta administrasi email korporat.</li>
+                            <li>Menginstal dan memelihara sistem keamanan dan keselamatan fasilitas: CCTV, fingerprint absensi, audio system, fire alarm, dan Intrusion Detection System (IDS).</li>
+                            <li>Mengelola arsip CCTV, log akses dan absensi, serta dokumentasi keamanan; mendukung investigasi insiden dengan rekaman, log firewall, dan catatan sistem.</li>
+                            <li>Mengelola keamanan firewall Palo Alto dan Fortinet (FortiGate): konfigurasi policy dan rule, monitoring keamanan sistem dan jaringan, serta penanganan insiden.</li>
+                        </ul>
+                    </div>
+                </div>
+
                 <!-- IT Manager -->
                 <div class="timeline-item">
                     <div class="timeline-content">
@@ -953,12 +884,11 @@
                         <h3>IT Manager</h3>
                         <div class="company-name">PT. TEC Indonesia</div>
                         <ul>
-                            <li>Mengelola dan mengarahkan pengembangan sistem berskala enterprise</li>
-                            <li>Terlibat dalam migrasi sistem legacy IBM Lotus Notes ke aplikasi web C# ASP.NET, termasuk konversi logic aplikasi dan penyesuaian struktur database</li>
-                            <li>Mengoordinasikan proses migrasi Oracle 12c ke lingkungan database berbasis cloud yang dikerjakan oleh vendor, serta memastikan proses berjalan lancar tanpa mengganggu operasional</li>
-                            <li>Mengelola dan melakukan administrasi SQL Server dan Oracle Database, termasuk monitoring performa, backup, dan optimasi query</li>
-                            <li>Melakukan review teknis akhir sebelum implementasi sistem guna memastikan performa dan stabilitas</li>
-                            <li>Mendukung audit IT Governance regional dan global (HQ Singapura & Jepang</li>
+                            <li>Memimpin proyek peningkatan dan migrasi sistem dengan integrasi aplikasi mobile</li>
+                            <li>Mengelola database SQL Server dan Oracle untuk operasional mission-critical.</li>
+                            <li>Memimpin proses migrasi Oracle Database 12c ke platform Oracle berbasis cloud untuk meningkatkan skalabilitas, ketersediaan, dan performa sistem</li>
+                            <li>Mengawasi pengembangan dan pemeliharaan aplikasi .NET</li>
+                            <li>Bertindak sebagai reviewer teknis akhir untuk memastikan performa, reliabilitas, dan maintainability sistem.</li>
                         </ul>
                     </div>
                 </div>
@@ -970,12 +900,12 @@
                         <h3>Assistant IT Manager</h3>
                         <div class="company-name">PT. TEC Indonesia</div>
                         <ul>
-                            <li>Merancang dan mengembangkan sistem barcode scanning serta manajemen supplier dan inventory</li>
-                            <li>Mengembangkan backend API berbasis SOAP dan REST dengan ASP.NET dan PHP</li>
-                            <li>Terlibat dalam migrasi sistem IBM Lotus Notes ke C# ASP.NET, khususnya pada konversi logic dan restrukturisasi database</li>
-                            <li>Mengelola Docker dan virtual machine berbasis VMware, termasuk instalasi dan troubleshooting</li>
-                            <li>Melakukan pengujian dan review teknis produk sebelum implementasi lingkungan produksi</li>
-                            <li>Mengoordinasikan penyusunan dokumentasi IT compliance dan persiapan audit</li>
+                            <li>Memimpin integrasi sistem barcode, inventory logistik, receiving system dan supplier portal</li>
+                            <li>Mengelola infrastruktur virtualisasi dan arsitektur microservices berbasis VMware dan Docker</li>
+                            <li>Melakukan functional testing, integration testing, dan automation testing.</li>
+                            <li>Mengelola dan mengoptimalkan database enterprise (MSSQL Server and Oracle).</li>
+                            <li>Mengembangkan backend services dan RESTful API menggunakan ASP.NET dan PHP.</li>
+                            <li>Mengintegrasikan SOAP Web Services antar platform enterprise.</li>
                         </ul>
                     </div>
                 </div>
@@ -987,13 +917,11 @@
                         <h3>Senior IT System Engineer & Programmer</h3>
                         <div class="company-name">PT. TEC Indonesia (Toshiba TEC Group) - BATAM</div>
                         <ul>
-                            <li>Mengembangkan dan mengintegrasikan sistem barcode dan manajemen supplier</li>
-                            <li>Mengelola lingkungan virtual berbasis Docker dan VMware</li>
-                            <li>Mengelola Windows Server (2019)</li>
-                            <li>Melakukan optimasi performa SQL serta analisis permasalahan pada sistem produksi</li> 
-                            <li>Melakukan pengujian fungsional, integrasi, manual testing, unit testing (xUnit), dan automasi testing</li> 
-                            <li>Mengembangkan dan mengintegrasikan backend serta database sistem absensi berbasis TensorFlow yang terhubung dengan fingerprint dan Active Directory (AD)</li>
-                            <li>Memberikan dukungan infrastruktur dan aplikasi untuk sistem perusahaan</li>                    
+                            <li>Mengembangkan dan mengintegrasikan sistem barcode dan supplier system.</li>
+                            <li>Mengelola infrastruktur virtualisasi berbasis VMware serta mengimplementasikan arsitektur microservices berbasis Docker untuk meningkatkan skalabilitas dan efisiensi sistem.</li>
+                            <li>Melakukan SQL performance tuning dan administrasi database.</li>
+                            <li>Melakukan pengujian sistem dan validasi sebelum deployment.</li> 
+                            <li>Mengembangkan dan memelihara aplikasi berbasis PHP Native dan CodeIgniter.</li>                        
                         </ul>
                     </div>
                 </div>
@@ -1005,12 +933,11 @@
                         <h3>Information System Engineer & Programmer</h3>
                         <div class="company-name">PT. TEC Indonesia (Toshiba TEC Group)  - BATAM</div>
                         <ul>
-                            <li>Merancang dan mengembangkan sistem barcode scanning dan manajemen supplier</li>
-   			                <li>Mengelola infrastruktur virtual berbasis VMware untuk menjaga stabilitas dan skalabilitas sistem</li>
-                            <li>Melakukan administrasi dan optimasi database SQL Server (2012, 2016)</li>
-                            <li>Mengembangkan aplikasi desktop dan web menggunakan C#, ASP.NET, dan PHP</li>
-                            <li>Mengelola Windows Server dan Ubuntu Linux Server</li>
-                            <li>Troubleshooting dan dukungan sistem produksi sebagai DBA SQL Server dan leader technical support</li>
+                            <li>Membangun aplikasi desktop dan web menggunakan C# dan ASP.NET.</li>
+                            <li>engelola Windows Server (2003, 2008 R2, 2012, 2016).</li>
+                            <li>Mengadministrasi server Ubuntu Linux (14.04, 16.04).</li>
+                            <li>SQL Server DBA dan technical support leader.</li>
+                            <li>Memberikan dukungan infrastruktur dan aplikasi untuk sistem enterprise.</li>
 
                         </ul>
                     </div>
@@ -1075,6 +1002,94 @@
         <div class="container">
             <h2 class="section-title">Training & Sertifikasi</h2>
             <div class="training-grid">
+                <div class="training-card">
+                    <h3>Fortinet Certified Associate in Cybersecurity (NSE 3)</h3>
+                    <div class="institution">Fortinet Training Institute</div>
+                    <div class="timeline-date">2026 - 2028</div>
+                    <p>Diraih 16 Maret 2026, berlaku sampai 16 Maret 2028. Validation number: 0698384351EP.</p>
+                    <p><a class="cert-link" href="https://www.credly.com/badges/7c0fa8d1-b89a-4b64-a9c4-470be9a7c419" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i> Verifikasi sertifikat</a></p>
+                </div>
+
+                <div class="training-card">
+                    <h3>Fortinet Certified Fundamentals in Cybersecurity (NSE 1 &amp; NSE 2)</h3>
+                    <div class="institution">Fortinet Training Institute</div>
+                    <div class="timeline-date">2026 - 2028</div>
+                    <p>Sertifikasi dasar keamanan siber Fortinet.</p>
+                    <p><a class="cert-link" href="https://www.credly.com/badges/b4780b14-5329-4c70-a193-fc89af2ebbdb" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i> Verifikasi sertifikat</a></p>
+                </div>
+
+                <div class="training-card">
+                    <h3>FortiGate 7.6 Operator (NSE 3)</h3>
+                    <div class="institution">Fortinet Training Institute</div>
+                    <div class="timeline-date">2026</div>
+                    <p>Sertifikasi hands-on pengoperasian firewall FortiGate.</p>
+                    <p><a class="cert-link" href="https://www.credly.com/badges/ef9a058f-e5af-4da8-9b6b-f4d59bdb9072" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i> Verifikasi sertifikat</a></p>
+                </div>
+
+                <div class="training-card">
+                    <h3>Huawei HCIA-Security V4.0</h3>
+                    <div class="institution">Huawei</div>
+                    <div class="timeline-date">2026</div>
+                    <p>Sertifikasi keamanan jaringan Huawei. Credential ID: EBG20260405020333.</p>
+                </div>
+
+                <div class="training-card">
+                    <h3>Connect and Protect: Network Security</h3>
+                    <div class="institution">Coursera - Google</div>
+                    <div class="timeline-date">2026</div>
+                    <p>Kursus keamanan jaringan dari Google Cybersecurity Certificate.</p>
+                    <p><a class="cert-link" href="https://coursera.org/verify/3LYVH1GWCYIQ" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i> Verifikasi sertifikat</a></p>
+                </div>
+
+                <div class="training-card">
+                    <h3>Intermediate Cybersecurity + AI Essentials - Google</h3>
+                    <div class="institution">KOMDIGI - Digital Talent Academy</div>
+                    <div class="timeline-date">2026 · 108 Jam</div>
+                    <p>Dasar keamanan siber, manajemen risiko, keamanan jaringan, Linux dan SQL, aset, ancaman dan kerentanan, serta penggunaan AI secara bertanggung jawab. Credential ID: 21212158840-197.</p>
+                </div>
+
+                <div class="training-card">
+                    <h3>Intermediate HCIA Security - Huawei</h3>
+                    <div class="institution">KOMDIGI - Digital Talent Academy</div>
+                    <div class="timeline-date">2026 · 40 Jam</div>
+                    <p>Keamanan firewall, NAT, hot standby, IPS, manajemen pengguna firewall, enkripsi dan dekripsi, serta sistem sertifikasi PKI. Credential ID: 21212160840-117.</p>
+                </div>
+
+                <div class="training-card">
+                    <h3>Intermediate Associate Network Administrator</h3>
+                    <div class="institution">KOMDIGI - Digital Talent Academy</div>
+                    <div class="timeline-date">2026 · 12 Jam</div>
+                    <p>Merancang keamanan dan pemulihan jaringan, konfigurasi routing antar Autonomous System, serta monitoring keamanan dan akun pengguna. Credential ID: 21212088840-443.</p>
+                </div>
+
+                <div class="training-card">
+                    <h3>Front-End &amp; Back-End Development - Nasional</h3>
+                    <div class="institution">KOMDIGI - Digital Talent Academy</div>
+                    <div class="timeline-date">2026 · 289 Jam</div>
+                    <p>JavaScript dan OOP, MongoDB, Express.js, authentication dan secure coding (OWASP), integrasi API, React dengan Tailwind CSS, testing, serta GitHub workflow. Credential ID: 21212096840-46.</p>
+                </div>
+
+                <div class="training-card">
+                    <h3>Full-Stack Development - Nasional</h3>
+                    <div class="institution">KOMDIGI - Digital Talent Academy</div>
+                    <div class="timeline-date">2026 · 149 Jam</div>
+                    <p>Pola arsitektur perangkat lunak, monorepo (PNPM dan Turbo), deployment serverless ke Vercel, pipeline CI/CD, dan User Acceptance Testing. Credential ID: 21212129840-25.</p>
+                </div>
+
+                <div class="training-card">
+                    <h3>Cloud Essentials AWS - Nasional</h3>
+                    <div class="institution">KOMDIGI - Digital Talent Academy</div>
+                    <div class="timeline-date">2026 · 8 Jam</div>
+                    <p>Dasar cloud, sistem operasi dan jaringan di cloud, keamanan jaringan, basis data, serta fundamental serverless. Nomor sertifikat: 21212374840-30.</p>
+                </div>
+
+                <div class="training-card">
+                    <h3>Sistem Manajemen K3 Berbasis SNI ISO 45001:2018</h3>
+                    <div class="institution">Badan Standardisasi Nasional (BSN)</div>
+                    <div class="timeline-date">8 Okt 2026</div>
+                    <p>Lulus dengan predikat Sangat Baik. Nomor: ELSDS/BSN/24241/XXVI. Berlaku sampai 8 Oktober 2027.</p>
+                </div>
+
                 <div class="training-card">
                     <h3>Android Programming (Android Studio)</h3>
                     <div class="institution">PT. Inixindo Persada Rekayasa Komputer</div>
@@ -1315,6 +1330,3 @@ document.getElementById('contactForm').addEventListener('submit', function(e) {
 
 </body>
 </html>
-
-
-
