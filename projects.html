@@ -442,6 +442,38 @@
                 margin-bottom: 20px;
             }
         }
+
+        /* Project extras */
+        .project-subtitle { color: var(--gray-color); font-size: 0.95rem; margin-bottom: 15px; font-style: italic; }
+        .project-highlights { list-style: none; margin-bottom: 20px; }
+        .project-highlights li { position: relative; padding-left: 22px; margin-bottom: 8px; color: var(--dark-color); font-size: 0.95rem; }
+        .project-highlights li::before { content: '\f00c'; font-family: 'Font Awesome 6 Free'; font-weight: 900; position: absolute; left: 0; top: 1px; color: var(--primary-color); font-size: 0.8rem; }
+        .project-image.placeholder { display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #7c2d12, #c2410c); color: white; font-size: 4rem; }
+        button.project-link { border: none; cursor: pointer; font-size: 1rem; }
+
+        /* Modal */
+        .modal { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); z-index: 200; display: none; align-items: flex-start; justify-content: center; overflow-y: auto; padding: 40px 20px; }
+        .modal.open { display: flex; }
+        .modal-box { background: white; border-radius: 15px; max-width: 900px; width: 100%; padding: 35px; position: relative; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.35); }
+        .modal-close { position: absolute; top: 15px; right: 18px; background: none; border: none; font-size: 1.6rem; cursor: pointer; color: var(--gray-color); }
+        .modal-close:hover { color: var(--dark-color); }
+        .modal-box h2 { font-size: 1.8rem; margin-bottom: 5px; padding-right: 30px; }
+        .modal-box .modal-sub { color: var(--gray-color); margin-bottom: 20px; }
+        .modal-box h4 { margin: 25px 0 10px; color: var(--primary-color); font-size: 1.1rem; }
+        .modal-box p { margin-bottom: 10px; }
+        .modal-box ul { margin: 0 0 10px 20px; }
+        .modal-box li { margin-bottom: 6px; }
+        .modal-box img { width: 100%; border-radius: 10px; border: 1px solid #e2e8f0; margin: 10px 0; }
+        .table-wrap { overflow-x: auto; margin: 10px 0; }
+        .modal-box table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+        .modal-box th { background: var(--dark-color); color: white; text-align: left; padding: 10px 12px; }
+        .modal-box td { padding: 10px 12px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+        .modal-box code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-size: 0.85rem; }
+        .stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; margin: 15px 0; }
+        .stat { background: #f1f5f9; border-radius: 10px; padding: 12px; text-align: center; }
+        .stat strong { display: block; font-size: 1.4rem; color: var(--primary-color); }
+        .stat span { font-size: 0.8rem; color: var(--gray-color); }
+        @media (max-width: 576px) { .modal-box { padding: 25px 18px; } }
     </style>
 </head>
 <body>
@@ -472,7 +504,7 @@
     <section class="page-header">
         <div class="container">
             <h1>Proyek Saya</h1>
-            <p>Berikut adalah beberapa proyek yang telah saya kerjakan. Setiap proyek merepresentasikan tantangan dan solusi unik, yang menunjukkan kemampuan saya dalam pengembangan web dan desain.</p>
+            <p>Portofolio pengembangan aplikasi oleh Eko Puji Santoso: sistem manajemen aset TI, pengajuan dokumen berbasis peran, dan backend API untuk Point of Sale.</p>
         </div>
     </section>
 
@@ -480,177 +512,289 @@
     <div class="container">
         <div class="projects-filter">
             <button class="filter-btn active" data-filter="all">Semua Proyek</button>
-            <button class="filter-btn" data-filter="web">Pengembangan Web</button>
-            <button class="filter-btn" data-filter="mobile">Aplikasi Mobile</button>
-            <button class="filter-btn" data-filter="design">UI/UX Design</button>
+            <button class="filter-btn" data-filter="web">Enterprise Web App</button>
             <button class="filter-btn" data-filter="fullstack">Full Stack</button>
+            <button class="filter-btn" data-filter="backend">Backend &amp; API</button>
         </div>
     </div>
 
     <!-- Projects Grid -->
     <div class="container">
         <div class="projects-grid">
-            <!-- Project 1 -->
+            <!-- Project 1: IT-AMS -->
             <div class="project-card" data-category="web">
-                <div class="project-image">
-                    <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80" alt="Website E-commerce">
-                </div>
+                <div class="project-image"><img src="img/it-ams-dashboard.jpg" alt="Dashboard IT-AMS"></div>
                 <div class="project-info">
-                    <span class="project-category">Pengembangan Web</span>
-                    <h3 class="project-title">Platform E-commerce Modern</h3>
-                    <p class="project-description">Website e-commerce responsif lengkap dengan keranjang belanja, integrasi pembayaran, dan autentikasi pengguna.</p>
+                    <span class="project-category">Enterprise Web Application</span>
+                    <h3 class="project-title">IT Asset Management System (IT-AMS)</h3>
+                    <p class="project-subtitle">Manajemen inventaris perangkat TI, pengadaan PO, distribusi aset, dan administrasi surat layanan TI</p>
+                    <p class="project-description">Aplikasi web yang memusatkan siklus hidup aset perangkat keras, barang consumable, pengadaan berbasis Purchase Order, dan layanan administrasi departemen TI, menggantikan pencatatan manual dengan pelacakan waktu nyata.</p>
+                    <ul class="project-highlights">
+                        <li>Memantau lebih dari 1.231 unit aset lintas status</li>
+                        <li>Distribusi perangkat dengan pemindaian kode QR</li>
+                        <li>Kalkulasi nilai pengadaan dan PPN otomatis</li>
+                        <li>Log audit pengguna berpresisi milidetik</li>
+                    </ul>
                     <div class="project-tech">
-                        <span class="tech-tag">React</span>
-                        <span class="tech-tag">Node.js</span>
-                        <span class="tech-tag">MongoDB</span>
-                        <span class="tech-tag">Stripe API</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="#" class="project-link">
-                            <i class="fas fa-external-link-alt"></i> Demo Langsung
-                        </a>
-                        <a href="#" class="project-link outline">
-                            <i class="fab fa-github"></i> Lihat Kode
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Project 2 -->
-            <div class="project-card" data-category="mobile">
-                <div class="project-image">
-                    <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Aplikasi Fitness">
-                </div>
-                <div class="project-info">
-                    <span class="project-category">Aplikasi Mobile</span>
-                    <h3 class="project-title">Aplikasi Pelacak Fitness</h3>
-                    <p class="project-description">Aplikasi mobile lintas platform untuk melacak latihan, nutrisi, dan progres kebugaran dengan fitur sosial.</p>
-                    <div class="project-tech">
-                        <span class="tech-tag">React Native</span>
-                        <span class="tech-tag">Firebase</span>
-                        <span class="tech-tag">Redux</span>
-                        <span class="tech-tag">HealthKit API</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="#" class="project-link">
-                            <i class="fas fa-external-link-alt"></i> App Store
-                        </a>
-                        <a href="#" class="project-link outline">
-                            <i class="fab fa-github"></i> Lihat Kode
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Project 3 -->
-            <div class="project-card" data-category="design">
-                <div class="project-image">
-                    <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1064&q=80" alt="Desain UI">
-                </div>
-                <div class="project-info">
-                    <span class="project-category">UI/UX Design</span>
-                    <h3 class="project-title">Redesain Aplikasi Perbankan</h3>
-                    <p class="project-description">Redesain UI/UX lengkap aplikasi perbankan dengan fokus pada peningkatan pengalaman pengguna dan estetika modern.</p>
-                    <div class="project-tech">
-                        <span class="tech-tag">Figma</span>
-                        <span class="tech-tag">Adobe XD</span>
-                        <span class="tech-tag">Penelitian Pengguna</span>
-                        <span class="tech-tag">Prototyping</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="#" class="project-link">
-                            <i class="fas fa-external-link-alt"></i> Lihat Prototipe
-                        </a>
-                        <a href="#" class="project-link outline">
-                            <i class="fas fa-file-pdf"></i> Studi Kasus
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Project 4 -->
-            <div class="project-card" data-category="fullstack">
-                <div class="project-image">
-                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1115&q=80" alt="Dashboard Analitik">
-                </div>
-                <div class="project-info">
-                    <span class="project-category">Full Stack</span>
-                    <h3 class="project-title">Dashboard Analitik Bisnis</h3>
-                    <p class="project-description">Dashboard komprehensif untuk memvisualisasikan metrik bisnis dengan pembaruan data real-time dan grafik interaktif.</p>
-                    <div class="project-tech">
-                        <span class="tech-tag">Vue.js</span>
-                        <span class="tech-tag">Express.js</span>
-                        <span class="tech-tag">PostgreSQL</span>
-                        <span class="tech-tag">D3.js</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="#" class="project-link">
-                            <i class="fas fa-external-link-alt"></i> Demo Langsung
-                        </a>
-                        <a href="#" class="project-link outline">
-                            <i class="fab fa-github"></i> Lihat Kode
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Project 5 -->
-            <div class="project-card" data-category="web">
-                <div class="project-image">
-                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Website Portofolio">
-                </div>
-                <div class="project-info">
-                    <span class="project-category">Pengembangan Web</span>
-                    <h3 class="project-title">Website Portofolio Pribadi</h3>
-                    <p class="project-description">Website portofolio responsif dengan formulir kontak dengan integrasi Whatsapp</p>
-                    <div class="project-tech">
-                        <span class="tech-tag">HTML5</span>
-                        <span class="tech-tag">CSS3</span>
+                        <span class="tech-tag">PHP / Laravel</span>
+                        <span class="tech-tag">Relational Database</span>
                         <span class="tech-tag">JavaScript</span>
-                        <span class="tech-tag">PHP</span>
-                        <span class="tech-tag">MySQL</span>
-                        <span class="tech-tag">Admin Dashboard</span>
-                        <span class="tech-tag">Online Reservation System</span>
-                        <span class="tech-tag">Role-Based Access</span>
-                        <span class="tech-tag">Responsive Design</span>
-                       
+                        <span class="tech-tag">DataTables</span>
+                        <span class="tech-tag">QR Scanner</span>
                     </div>
                     <div class="project-links">
-                        <a href="https://drhsitirukayah.page.gd/" class="project-link">
-                            <i class="fas fa-external-link-alt"></i> Demo Langsung
-                        </a>
-                        <a href="#" class="project-link outline">
-                            <i class="fab fa-github"></i> Lihat Kode
-                        </a>
+                        <button class="project-link" data-modal="modal-itams"><i class="fas fa-file-alt"></i> Lihat Detail</button>
                     </div>
                 </div>
             </div>
 
-            <!-- Project 6 -->
+            <!-- Project 2: Sistem Pengajuan Dokumen -->
             <div class="project-card" data-category="fullstack">
-                <div class="project-image">
-                    <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Manajemen Tugas">
-                </div>
+                <div class="project-image"><img src="img/pengajuan-laporan.jpg" alt="Laporan dan Analisis Sistem Pengajuan Dokumen"></div>
                 <div class="project-info">
-                    <span class="project-category">Full Stack</span>
-                    <h3 class="project-title">Manajer Tugas Kolaboratif</h3>
-                    <p class="project-description">Aplikasi manajemen tugas dengan kolaborasi real-time, ruang kerja tim, dan fitur pelacakan progres.</p>
+                    <span class="project-category">Full-Stack Web Application</span>
+                    <h3 class="project-title">Sistem Pengajuan Dokumen</h3>
+                    <p class="project-subtitle">Manajemen pengajuan perizinan, penilaian berkas, dan pelaporan analitik berbasis peran</p>
+                    <p class="project-description">Aplikasi web terintegrasi yang mendigitalisasi siklus pengajuan berkas administrasi dan perizinan (IMB, SIUP, TDP, NPWP, AMDAL, dan lainnya) antara pemohon, penilai, dan administrator.</p>
+                    <ul class="project-highlights">
+                        <li>Hak akses tiga tingkat: Pemohon, Penilai, Administrator</li>
+                        <li>Siklus status dari draf hingga keputusan akhir</li>
+                        <li>Notifikasi asinkron lewat Laravel Queue</li>
+                        <li>Ekspor laporan ke Excel dan PDF</li>
+                    </ul>
                     <div class="project-tech">
-                        <span class="tech-tag">Next.js</span>
-                        <span class="tech-tag">Socket.io</span>
-                        <span class="tech-tag">PostgreSQL</span>
-                        <span class="tech-tag">Redis</span>
+                        <span class="tech-tag">Laravel (PHP 8.2+)</span>
+                        <span class="tech-tag">Vue.js</span>
+                        <span class="tech-tag">Vite</span>
+                        <span class="tech-tag">RESTful API</span>
+                        <span class="tech-tag">RBAC</span>
                     </div>
                     <div class="project-links">
-                        <a href="#" class="project-link">
-                            <i class="fas fa-external-link-alt"></i> Demo Langsung
-                        </a>
-                        <a href="#" class="project-link outline">
-                            <i class="fab fa-github"></i> Lihat Kode
-                        </a>
+                        <button class="project-link" data-modal="modal-pengajuan"><i class="fas fa-file-alt"></i> Lihat Detail</button>
                     </div>
                 </div>
             </div>
+
+            <!-- Project 3: Amabima Chicken POS -->
+            <div class="project-card" data-category="backend">
+                <div class="project-image placeholder"><i class="fas fa-cash-register"></i></div>
+                <div class="project-info">
+                    <span class="project-category">Backend RESTful API &amp; Web Console</span>
+                    <h3 class="project-title">Amabima Chicken: Sistem POS</h3>
+                    <p class="project-subtitle">RESTful API backend dan konsol pengujian terintegrasi untuk operasional Point of Sale restoran</p>
+                    <p class="project-description">Layanan RESTful API yang menopang transaksi restoran cepat saji: autentikasi berbasis token, otorisasi bertingkat, katalog produk, pesanan kasir, hingga laporan penjualan harian.</p>
+                    <ul class="project-highlights">
+                        <li>Autentikasi token dan kontrol akses berbasis peran</li>
+                        <li>Routing berbasis action pada satu titik masuk API</li>
+                        <li>Konsol pengujian API bawaan peramban</li>
+                    </ul>
+                    <div class="project-tech">
+                        <span class="tech-tag">ASP.NET (.NET Framework 4.0)</span>
+                        <span class="tech-tag">REST API</span>
+                        <span class="tech-tag">Token Auth</span>
+                        <span class="tech-tag">RBAC</span>
+                    </div>
+                    <div class="project-links">
+                        <button class="project-link" data-modal="modal-pos"><i class="fas fa-file-alt"></i> Lihat Detail</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: IT-AMS -->
+    <div class="modal" id="modal-itams" role="dialog" aria-modal="true" aria-labelledby="t-itams">
+        <div class="modal-box">
+            <button class="modal-close" aria-label="Tutup">&times;</button>
+            <h2 id="t-itams">IT Asset Management System (IT-AMS)</h2>
+            <p class="modal-sub">Sistem terintegrasi manajemen inventaris perangkat TI, pengadaan Purchase Order (PO), transaksi distribusi aset, dan administrasi surat layanan TI.</p>
+            <img src="img/it-ams-dashboard.jpg" alt="Dashboard utama IT-AMS">
+            <div class="stat-row">
+                <div class="stat"><strong>1.231</strong><span>Total aset</span></div>
+                <div class="stat"><strong>1.109</strong><span>Stok</span></div>
+                <div class="stat"><strong>122</strong><span>Terpasang</span></div>
+                <div class="stat"><strong>8</strong><span>Modul</span></div>
+            </div>
+
+            <h4>Overview</h4>
+            <p>IT-AMS memusatkan pengelolaan siklus hidup aset perangkat keras, perlengkapan habis pakai (consumable), pengadaan barang melalui PO, serta layanan administrasi surat departemen TI. Setiap perangkat diikat pada identitas unik berbasis kode QR dan rekam jejak transaksi terpusat, dari penerimaan vendor hingga distribusi ke unit kerja.</p>
+
+            <h4>Permasalahan yang Diselesaikan</h4>
+            <ul>
+                <li><strong>Fragmentasi pencatatan stok dan penempatan:</strong> data penerimaan dan distribusi dicatat terpisah sehingga sulit memverifikasi perangkat aktif di tiap ruangan.</li>
+                <li><strong>Keterlambatan rekonsiliasi PO:</strong> pengiriman bertahap memerlukan pemantauan Qty PO, Qty Done, dan Qty Waiting.</li>
+                <li><strong>Minimnya jejak audit perubahan status:</strong> mutasi perangkat, penarikan unit rusak, dan serah terima aset karyawan resign belum punya log kronologis.</li>
+                <li><strong>Inkonsistensi administrasi layanan TI:</strong> permohonan pemindahan, peminjaman, rekaman CCTV, akses jaringan dan email belum berkode seragam.</li>
+            </ul>
+
+            <h4>Sasaran Solusi</h4>
+            <ul>
+                <li>Sentralisasi identitas aset berbasis QR untuk distribusi dan audit fisik.</li>
+                <li>Otomatisasi kalkulasi pengadaan dan PPN yang terikat pada nomor PO.</li>
+                <li>Pemantauan real-time: kartu metrik dan panel log aset diperbarui setiap status berubah.</li>
+                <li>Standardisasi katalog layanan TI dengan kode surat 100 hingga 108.</li>
+            </ul>
+
+            <h4>Arsitektur Berlapis</h4>
+            <div class="table-wrap"><table>
+                <tr><th>Lapisan</th><th>Teknologi</th><th>Tanggung Jawab</th></tr>
+                <tr><td>Presentasi (Frontend)</td><td>HTML5, CSS3, JavaScript, DataTables, QR Scanner Input</td><td>Navigasi terpadu, kartu metrik real-time, formulir dengan auto-populate, tabel interaktif dengan pencarian dan paginasi.</td></tr>
+                <tr><td>Aplikasi (Backend)</td><td>PHP / Laravel, Session &amp; Role Middleware</td><td>Autentikasi, otorisasi modul, validasi transaksi PO dan distribusi, pembuatan log audit.</td></tr>
+                <tr><td>Basis Data</td><td>RDBMS</td><td>Entitas master, transaksi PO, distribusi aset, dan riwayat log berpresisi milidetik.</td></tr>
+                <tr><td>Pelaporan &amp; Ekspor</td><td>Modul rekapitulasi dan export</td><td>Laporan realisasi PO consumable, sebaran aset per departemen, ekspor untuk audit.</td></tr>
+            </table></div>
+
+            <h4>Delapan Modul Fungsional</h4>
+            <ul>
+                <li><strong>Dashboard:</strong> kartu metrik aset, informasi log aset, antrean Waiting dan Karyawan Resign.</li>
+                <li><strong>Master Data:</strong> lokasi (kode label seperti MGM-ACC, PRO-ASS, PRO-DEV), kategori barang, model perangkat, supplier.</li>
+                <li><strong>Input &amp; Konfirmasi Barang:</strong> input PO, consumable, rental, dan konfirmasi penerimaan.</li>
+                <li><strong>Transaksi Distribusi:</strong> barang keluar via QR, pemindahan, pengembalian.</li>
+                <li><strong>Detail Aset:</strong> rincian per kategori perangkat dan sebaran lokasi, dengan Export.</li>
+                <li><strong>Log Barang:</strong> jejak audit aktivitas aset dengan stempel waktu, ID perangkat, dan identitas pelaksana.</li>
+                <li><strong>Report Data:</strong> Report PO Consumable (Qty PO/Done/Waiting, Harga dan Harga + PPN), laporan stok, ekspor.</li>
+                <li><strong>Manajemen Surat:</strong> kategori surat dan layanan permohonan TI kode 100 hingga 108.</li>
+            </ul>
+
+            <h4>Alur Kerja Utama</h4>
+            <ul>
+                <li><strong>Pengadaan berbasis PO:</strong> memilih nomor PO otomatis memuat tanggal PO dan supplier; item ditampung di tabel antrean lewat tombol + Barang sebelum Simpan Data.</li>
+                <li><strong>Distribusi berbasis QR:</strong> pindai QR perangkat, jenis barang, model, dan supplier terisi otomatis (read-only); petugas menentukan lokasi, tipe user, dan tanggal pasang sehingga status menjadi Terpasang dan tercatat di log.</li>
+                <li><strong>Konfirmasi penerimaan:</strong> stok bertambah hanya setelah fisik barang dikonfirmasi; panel Karyawan Resign mengingatkan penarikan perangkat.</li>
+                <li><strong>Surat layanan:</strong> 100 Pemindahan, 101 Peminjaman, 102 Rekaman CCTV, 103 Telepon Keluar, 104 Perangkat Baru, 105 Akses Internet, 106 Email Baru, 107 Media Penyimpanan Eksternal, 108 Wi-Fi.</li>
+            </ul>
+
+            <h4>Status Siklus Hidup Aset</h4>
+            <div class="table-wrap"><table>
+                <tr><th>Status</th><th>Pemicu</th></tr>
+                <tr><td>Stok</td><td>Penerimaan barang dari PO yang dikonfirmasi, atau pengembalian unit layak pakai.</td></tr>
+                <tr><td>Terpasang</td><td>Transaksi Barang Keluar dengan pemindaian QR dan pencatatan pemasang.</td></tr>
+                <tr><td>Rusak di IT</td><td>Unit ditarik ke ruang TI untuk diagnosa dan perbaikan internal.</td></tr>
+                <tr><td>Rusak di Vendor</td><td>Unit dikirim ke vendor untuk klaim garansi atau perbaikan lanjutan.</td></tr>
+            </table></div>
+
+            <h4>Pengendalian Akses &amp; Kualitas Data</h4>
+            <ul>
+                <li>Sesi terikat identitas operator dan tercatat otomatis di log transaksi.</li>
+                <li>Kolom turunan (tanggal PO, supplier, jenis barang, model) dikunci read-only.</li>
+                <li>Stempel waktu hingga milidetik pada data master, realisasi PO, dan mutasi status.</li>
+                <li>Pemisahan entri pengadaan dan konfirmasi penerimaan barang.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Modal: Sistem Pengajuan Dokumen -->
+    <div class="modal" id="modal-pengajuan" role="dialog" aria-modal="true" aria-labelledby="t-pengajuan">
+        <div class="modal-box">
+            <button class="modal-close" aria-label="Tutup">&times;</button>
+            <h2 id="t-pengajuan">Sistem Pengajuan Dokumen</h2>
+            <p class="modal-sub">Aplikasi web manajemen pengajuan perizinan, penilaian berkas, dan pelaporan analitik berbasis peran.</p>
+            <img src="img/pengajuan-laporan.jpg" alt="Halaman Laporan dan Analisis">
+
+            <h4>Overview</h4>
+            <p>Sistem ini mendigitalisasi siklus pengajuan berkas administrasi dan perizinan (IMB, SIUP, TDP, NPWP Perusahaan, Sertifikat Tanah, Akta Pendirian Perusahaan, Surat Domisili, AMDAL). Pemohon, tim penilai, dan administrator terhubung dalam satu alur kerja terstruktur dengan pelacakan status real-time, menggantikan verifikasi manual.</p>
+
+            <h4>Arsitektur &amp; Teknologi</h4>
+            <div class="table-wrap"><table>
+                <tr><th>Lapisan</th><th>Teknologi</th><th>Peran</th></tr>
+                <tr><td>Backend &amp; API</td><td>PHP 8.2+, Laravel (<code>/api/*</code>)</td><td>Autentikasi, validasi, otorisasi peran, pengelolaan berkas, endpoint pengajuan, penilaian, dan statistik.</td></tr>
+                <tr><td>Frontend &amp; Bundler</td><td>Vue.js, Vite</td><td>Antarmuka interaktif, tabel filter, modal formulir, grafik analitik.</td></tr>
+                <tr><td>Pemrosesan Latar Belakang</td><td>Laravel Queue &amp; Jobs (<code>KirimNotifikasiPenilaian</code>)</td><td>Notifikasi perubahan status penilaian secara asinkron dengan jejak aktivitas di log.</td></tr>
+                <tr><td>Pelaporan &amp; Ekspor</td><td>Ekspor Excel &amp; PDF</td><td>Rekapitulasi pengajuan bulanan dan tahunan.</td></tr>
+            </table></div>
+
+            <h4>Matriks Hak Akses (RBAC)</h4>
+            <div class="table-wrap"><table>
+                <tr><th>Peran</th><th>Menu</th><th>Wewenang</th></tr>
+                <tr><td>Pemohon</td><td>Dashboard, Pengajuan</td><td>Registrasi mandiri, membuat draf, mengunggah lampiran, mengajukan berkas, dan mengajukan ulang pengajuan berstatus revisi.</td></tr>
+                <tr><td>Penilai</td><td>Dashboard, Penilaian, Report</td><td>Memeriksa berkas, melihat pratinjau atau mengunduh lampiran, menetapkan keputusan (Disetujui, Revisi, Ditolak) dengan catatan wajib, memantau laporan.</td></tr>
+                <tr><td>Administrator</td><td>Dashboard, Pengajuan, Penilaian, Report</td><td>Akses penuh lintas modul untuk memantau pengajuan, menilai, dan mengelola analitik.</td></tr>
+            </table></div>
+
+            <h4>Fitur Utama</h4>
+            <ul>
+                <li><strong>Autentikasi &amp; registrasi:</strong> login tervalidasi dengan pengalihan ke dasbor sesuai peran; registrasi mandiri untuk pemohon eksternal.</li>
+                <li><strong>Dashboard:</strong> kartu Total Pengajuan, Disetujui, Menunggu, dan Ditolak sesuai cakupan peran.</li>
+                <li><strong>Manajemen pengajuan:</strong> kode unik otomatis format <code>PEN-YYYYMMDD-XXXXXX</code>, prioritas (Rendah, Sedang, Tinggi), multi-lampiran (PDF, DOC, DOCX, XLS, XLSX, JPG, PNG, maks. 2 MB per berkas).</li>
+                <li><strong>Penilaian &amp; verifikasi:</strong> pratinjau dokumen langsung di peramban; catatan penilaian wajib diisi sebelum keputusan disimpan.</li>
+                <li><strong>Laporan &amp; analisis:</strong> filter tahun dan bulan, grafik donat status, grafik batang tren bulanan, Top 10 Pemohon Teraktif dengan Rate Sukses, ekspor Excel dan PDF.</li>
+            </ul>
+
+            <h4>Siklus Status Pengajuan</h4>
+            <ul>
+                <li><strong>Draft:</strong> pemohon masih dapat melihat, mengubah, menghapus, atau mengajukan dengan dialog konfirmasi.</li>
+                <li><strong>Diajukan:</strong> berkas terkunci dan muncul di antrean kerja penilai.</li>
+                <li><strong>Revisi:</strong> pemohon mendapat aksi Ajukan Ulang untuk memperbarui dan mengirim kembali.</li>
+                <li><strong>Disetujui / Ditolak:</strong> status final; riwayat perubahan, waktu, pelaku, dan catatan tercatat di Detail Pengajuan.</li>
+            </ul>
+
+            <h4>Verifikasi &amp; Pengujian Fungsional</h4>
+            <div class="table-wrap"><table>
+                <tr><th>Skenario</th><th>Hasil</th></tr>
+                <tr><td>Autentikasi dan pembatasan peran (akses lintas rute)</td><td>Menu dan rute API terisolasi sesuai matriks hak akses.</td></tr>
+                <tr><td>Siklus hidup pengajuan (draf, ajukan, ajukan ulang)</td><td>Kode unik terbit otomatis; berkas terkunci setelah diajukan dan terbuka kembali saat revisi.</td></tr>
+                <tr><td>Verifikasi dan keputusan penilai</td><td>Validasi catatan wajib berjalan; status dan riwayat audit diperbarui.</td></tr>
+                <tr><td>Antrean notifikasi dan laporan</td><td>Job <code>KirimNotifikasiPenilaian</code> berjalan di latar belakang; Excel dan PDF terunduh rapi.</td></tr>
+            </table></div>
+        </div>
+    </div>
+
+    <!-- Modal: Amabima Chicken POS -->
+    <div class="modal" id="modal-pos" role="dialog" aria-modal="true" aria-labelledby="t-pos">
+        <div class="modal-box">
+            <button class="modal-close" aria-label="Tutup">&times;</button>
+            <h2 id="t-pos">Amabima Chicken: Sistem POS</h2>
+            <p class="modal-sub">RESTful API backend dan konsol pengujian terintegrasi untuk operasional Point of Sale restoran.</p>
+
+            <h4>Overview</h4>
+            <p>Layanan RESTful API siap produksi di atas ASP.NET (.NET Framework 4.0) yang menjadi tulang punggung pertukaran data untuk restoran cepat saji: autentikasi berbasis token, otorisasi bertingkat berdasarkan peran, pengelolaan katalog produk, pemrosesan pesanan kasir, dan laporan penjualan harian. Titik masuk API: <code>/AmabimaChicken/api.aspx</code>.</p>
+
+            <h4>Arsitektur &amp; Teknologi</h4>
+            <div class="table-wrap"><table>
+                <tr><th>Komponen</th><th>Implementasi</th><th>Tanggung Jawab</th></tr>
+                <tr><td>Runtime &amp; Framework</td><td>ASP.NET (.NET Framework 4.0)</td><td>Siklus permintaan HTTP, logika bisnis restoran, serialisasi respons JSON.</td></tr>
+                <tr><td>Pola Routing</td><td>Query parameter action (<code>api.aspx?action=...</code>)</td><td>Mengarahkan permintaan ke modul autentikasi, produk, pesanan, dasbor, dan laporan.</td></tr>
+                <tr><td>Keamanan &amp; Sesi</td><td>Token-Based Authentication &amp; RBAC</td><td>Menerbitkan token akses terkodekan Base64 saat login dan memvalidasi hak akses di setiap endpoint terproteksi.</td></tr>
+                <tr><td>Antarmuka Pengujian</td><td>Web API Explorer &amp; Console</td><td>Cek status API, inspeksi URL, dan penampil respons JSON.</td></tr>
+            </table></div>
+
+            <h4>Hak Akses Peran (RBAC)</h4>
+            <ul>
+                <li><strong>Administrator:</strong> akses penuh: autentikasi, katalog produk, pesanan, statistik dasbor, laporan penjualan harian.</li>
+                <li><strong>Manajer:</strong> laporan dan manajemen: kelola produk baru, proses pesanan, dasbor, laporan harian.</li>
+                <li><strong>Kasir:</strong> pemrosesan pesanan: melihat produk tersedia, transaksi hari ini, mencatat pesanan baru, ringkasan dasbor.</li>
+            </ul>
+
+            <h4>Spesifikasi Endpoint</h4>
+            <div class="table-wrap"><table>
+                <tr><th>Metode</th><th>Endpoint</th><th>Otorisasi</th><th>Fungsi</th></tr>
+                <tr><td>POST</td><td><code>api.aspx?action=auth</code></td><td>Publik (kredensial valid)</td><td>Verifikasi kredensial dan terbitkan token akses.</td></tr>
+                <tr><td>GET</td><td><code>api.aspx?action=products</code></td><td>Semua peran terautentikasi</td><td>Daftar menu beserta harga, kategori, deskripsi, ketersediaan.</td></tr>
+                <tr><td>POST</td><td><code>api.aspx?action=products</code></td><td>Admin, Manager</td><td>Menambah item produk baru ke katalog.</td></tr>
+                <tr><td>GET</td><td><code>api.aspx?action=orders&amp;id=today</code></td><td>Semua peran terautentikasi</td><td>Daftar transaksi pesanan hari berjalan.</td></tr>
+                <tr><td>POST</td><td><code>api.aspx?action=orders</code></td><td>Kasir, Manager, Admin</td><td>Membuat dan menyimpan pesanan baru.</td></tr>
+                <tr><td>GET</td><td><code>api.aspx?action=dashboard</code></td><td>Semua peran terautentikasi</td><td>Ringkasan metrik operasional dasbor.</td></tr>
+                <tr><td>GET</td><td><code>api.aspx?action=reports&amp;id=daily</code></td><td>Admin, Manager</td><td>Rekap penjualan harian untuk evaluasi manajemen.</td></tr>
+            </table></div>
+
+            <h4>Konsol Pengujian API Terintegrasi</h4>
+            <ul>
+                <li><strong>Indikator status dan tes koneksi cepat</strong> dengan tombol pengecekan instan.</li>
+                <li><strong>Manajemen kredensial testing satu klik</strong> untuk peran Administrator, Kasir, dan Manajer.</li>
+                <li><strong>Skenario pengujian otomatis:</strong> Tes Login, Tes Produk, Tes Pesanan, dan Tes Alur Lengkap end-to-end.</li>
+                <li><strong>Inspeksi URL langsung dan log respons JSON:</strong> URL penuh, token, kode status HTTP, dan payload yang bisa disalin.</li>
+            </ul>
+
+            <h4>Verifikasi &amp; Contoh Respons</h4>
+            <p>Diuji di server lokal dengan alur autentikasi otomatis yang meneruskan token ke permintaan katalog produk. Hasil: <code>200 OK</code>, 8 produk ditemukan. Contoh payload produk pertama:</p>
+<pre style="background:#0f172a;color:#e2e8f0;padding:16px;border-radius:10px;overflow-x:auto;font-size:0.85rem;">{
+  "ProductId": 2,
+  "Name": "Ayam Bakar Madu",
+  "Price": 28000,
+  "Category": "Makanan",
+  "Description": "Ayam bakar dengan saus madu spesial",
+  "IsAvailable": true
+}</pre>
         </div>
     </div>
 
@@ -745,6 +889,26 @@
             }
         });
 
+
+        // Project detail modals
+        document.querySelectorAll('[data-modal]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.getElementById(btn.dataset.modal).classList.add('open');
+                body.style.overflow = 'hidden';
+            });
+        });
+        function closeModals() {
+            document.querySelectorAll('.modal.open').forEach(m => m.classList.remove('open'));
+            body.style.overflow = 'auto';
+        }
+        document.querySelectorAll('.modal').forEach(m => {
+            m.addEventListener('click', e => { if (e.target === m) closeModals(); });
+            m.querySelector('.modal-close').addEventListener('click', closeModals);
+        });
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape' && document.querySelector('.modal.open')) closeModals();
+        });
+
         // Project Filtering
         const filterButtons = document.querySelectorAll('.filter-btn');
         const projectCards = document.querySelectorAll('.project-card');
@@ -802,5 +966,3 @@
     </script>
 </body>
 </html>
-
-
